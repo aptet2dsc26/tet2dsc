@@ -110,3 +110,22 @@ pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-rad
 .tft a,.lk{color:#08819a;background:none;border:0;font:inherit;cursor:pointer;padding:0;text-decoration:none}.lk.sh{color:var(--ok);margin-left:auto}
 .exp{font-weight:400;margin:10px 0 0}.exp[lang=te]{font-family:"Noto Sans Telugu",Arial,sans-serif;line-height:1.9;background:var(--surface);border-left:3px solid #1d5d90;padding:8px 12px;margin-top:6px}
 @media (prefers-reduced-motion:no-preference){.view.on{animation:f .25s ease}@keyframes f{from{opacity:0}to{opacity:1}}}
+
+/* Exam hall layout: the whole exam fits the screen and only the question panel scrolls */
+#cbt.exam{display:flex;flex-direction:column;overflow:hidden;height:100vh;height:100dvh}
+#cbt.exam .tc-top,#cbt.exam .tc-sec{flex:none}
+#cbt.exam .tc-main{flex:1;min-height:0}
+#cbt.exam .tc-left{min-height:0;overflow:hidden}
+#cbt.exam .tc-qb{flex:1;min-height:0;overflow:auto}
+#cbt.exam .tc-foot{flex:none}
+#cbt.exam .tc-pal{min-height:0;overflow:hidden}
+#cbt.exam .pal{overflow:auto;flex:1}
+.tc-zm{display:flex;align-items:center;gap:4px;font-size:.85rem;color:var(--muted)}.tc-zm .tb2{padding:4px 10px;margin:0}
+.qimg.fit{max-width:100%;height:auto;margin-bottom:8px}#cbt .tc-sec button{padding:6px 10px;font-size:.84rem}
+.tc-opts.row{display:flex;gap:10px;flex-wrap:wrap}.tc-opts.row .tc-opt{padding:8px 22px;border:1px solid #aab6c0;background:#fff;margin:0}
+@media (max-width:820px){#cbt.exam{display:block;overflow:auto;height:auto}#cbt.exam .tc-main{display:block}#cbt.exam .tc-qb{overflow:visible}#cbt.exam .tc-pal{overflow:visible}#cbt.exam .tc-left{overflow:visible}#cbt.exam .tc-foot{position:sticky;bottom:0;background:#fff;z-index:5;border-top:2px solid #1d5d90}}
+#cbt .tc-sec{flex-wrap:nowrap;overflow-x:auto}#cbt .tc-sec>*{flex:none}
+#cbt.exam .tc-foot{display:flex;flex-wrap:wrap;align-items:center;background:#f4f6f8;border-top:1px solid #cfd6dc}
+#cbt.exam .tc-foot .tc-bot,#cbt.exam .tc-foot .tc-bot2{border:0;background:none;padding:8px 12px}
+#cbt.exam .tc-foot .tc-bot2{order:-1}#cbt.exam .tc-foot .tc-bot{flex:1}
+@media (max-width:820px){#cbt.exam .tc-foot .tb2{padding:8px 8px;font-size:.76rem;margin:0 3px 0 0}#cbt.exam .tc-foot .tc-bot{flex:1 1 100%;flex-wrap:nowrap;padding:6px 8px;gap:4px}#cbt.exam .tc-foot .tc-bot2{padding:6px 8px 0}#cbt.exam .tc-foot .tc-bot>div{display:flex;flex-wrap:nowrap}}
