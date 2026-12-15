@@ -129,3 +129,4 @@ pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-rad
 #cbt.exam .tc-foot .tc-bot,#cbt.exam .tc-foot .tc-bot2{border:0;background:none;padding:8px 12px}
 #cbt.exam .tc-foot .tc-bot2{order:-1}#cbt.exam .tc-foot .tc-bot{flex:1}
 @media (max-width:820px){#cbt.exam .tc-foot .tb2{padding:8px 8px;font-size:.76rem;margin:0 3px 0 0}#cbt.exam .tc-foot .tc-bot{flex:1 1 100%;flex-wrap:nowrap;padding:6px 8px;gap:4px}#cbt.exam .tc-foot .tc-bot2{padding:6px 8px 0}#cbt.exam .tc-foot .tc-bot>div{display:flex;flex-wrap:nowrap}}
+.tc-cand .fsb{margin:0;padding:8px 12px}.pill.fsb{padding:10px 18px}

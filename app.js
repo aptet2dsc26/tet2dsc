@@ -107,7 +107,7 @@ function lib(){var H=ld('apt-att'),want=mode==='pyp'?'previous':'model',L=all().
 L.forEach(function(p){if(ser.indexOf(p.series)<0)ser.push(p.series)});
 if(!ser.length)ser=[mode==='pyp'?'Previous papers':'Mock tests'];
 if(ser.indexOf(sr)<0)sr=ser[0];
-document.getElementById('modeChips').innerHTML=[['mock','Mock Tests'],['pyp','PYPs']].map(function(x){return '<button class="pill" data-m="'+x[0]+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>'}).join('');
+document.getElementById('modeChips').innerHTML=[['mock','Mock Tests'],['pyp','PYPs']].map(function(x){return '<button class="pill" data-m="'+x[0]+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>'}).join('')+(fsOK()?'<button class="pill fsb" data-fsp style="margin-left:auto">'+fsLabel()+'</button>':'');
 document.getElementById('tabs').innerHTML=ser.map(function(t,i){return '<button class="tb-tab" role="tab" data-t="'+i+'" aria-selected="'+(t===sr)+'">'+esc(t)+' ('+L.filter(function(p){return p.series===t}).length+')</button>'}).join('');
 document.getElementById('fltChips').innerHTML=FL.map(function(f){return '<button class="fl" data-f="'+f+'" aria-pressed="'+(flt===f)+'">'+f+'</button>'}).join('');
 L.filter(function(p){return p.series===sr&&(flt==='All'||typ(p)===flt)}).forEach(function(p){
@@ -125,14 +125,24 @@ function stt(y){return !y.v?'nv':(y.a!==null&&y.m)?'am':y.m?'mr':y.a!==null?'an'
 function hms(t){t=Math.max(0,Math.round(t));var h=Math.floor(t/3600),m=Math.floor(t%3600/60),q=t%60;return (h<10?'0':'')+h+':'+(m<10?'0':'')+m+':'+(q<10?'0':'')+q}
 function showT(){var e=document.getElementById('tt');if(e){e.textContent=hms(left);e.classList.toggle('low',left<300)}}
 function lap(){var n=Date.now();if(I&&I[cur])I[cur].t+=(n-q0)/1000;q0=n}
-function bar(t,x){return '<div class="tc-top"><div class="tc-gov"><b>APTET2DSC</b><span>Practice computer-based test</span></div><div class="tc-name">'+esc(t)+'</div><div class="tc-cand">'+x+'</div></div>'}
+function isFs(){return !!(document.fullscreenElement||document.webkitFullscreenElement)}
+function fsOK(){return !!(document.fullscreenEnabled||document.webkitFullscreenEnabled)}
+function enterFs(){var e=document.documentElement,f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&fsOK())try{var r=f.call(e);if(r&&r.catch)r.catch(function(){})}catch(x){}}
+function exitFs(){var f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&isFs())try{var r=f.call(document);if(r&&r.catch)r.catch(function(){})}catch(x){}}
+function toggleFs(){if(isFs())exitFs();else enterFs()}
+function fsLabel(){return isFs()?'Exit Full Screen':'Full Screen'}
+function fsBtn(){return fsOK()?'<button class="tb2 fsb" data-a="fs">'+fsLabel()+'</button>':''}
+var fsByExam=false;
+function onFs(){document.querySelectorAll('.fsb').forEach(function(b){b.textContent=fsLabel()});setTimeout(function(){if(!cb.hidden)fitImg()},150)}
+document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+function bar(t,x){return '<div class="tc-top"><div class="tc-gov"><b>APTET2DSC</b><span>Practice computer-based test</span></div><div class="tc-name">'+esc(t)+'</div><div class="tc-cand">'+x+fsBtn()+'</div></div>'}
 function cand(){return '<div class="tc-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="#7b8a96"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#7b8a96"/></svg></div><div><small>Candidate Name</small><b>Aspirant</b></div>'}
 var showIns=false,qz=0;
 function rt(){return '<div class="tc-rt">Remaining Time: <span id="tt" class="tc-tm"></span></div>'}
 function insHtml(){var l=function(k,t){return '<li><span class="pn '+k+' sm">1</span> '+t+'</li>'};
 return '<ol class="tc-ol"><li>Total duration of the examination is '+P.min+' minutes.</li><li>The countdown timer at the top right of the screen shows the time left. When it reaches zero the examination ends by itself and the answers you saved are submitted.</li><li>The Question Palette on the right shows the status of each question:<ul class="tc-ul">'+l('nv','You have not visited the question yet.')+l('na','You have not answered the question.')+l('an','You have answered the question.')+l('mr','You have not answered the question, but have marked it for review.')+'<li><span class="pn am sm">1</span> You have answered the question and marked it for review. This answer will be considered for evaluation.</li></ul></li><li>Click a question number in the palette to go to that question. This does NOT save the answer you selected.</li><li>Click Save &amp; Next to save your answer and go to the next question. Click Mark for Review &amp; Next to save your answer, mark the question for review and go to the next question.</li><li>To select an answer, click one option. Click the same option again, or press Clear Response, to remove it. Your answer counts only after you press Save &amp; Next or Mark for Review &amp; Next.</li><li>Each question carries '+P.mpq+' mark. There is no negative marking.</li><li>Use the section names above the question to move between sections.</li><li>After you submit, you get an analysis with solutions, and you can reattempt the questions you got wrong or skipped.</li></ol>'}
 function iv(n){cb.classList.remove('exam');cb.innerHTML=bar(P.title,'<div class="tc-av"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="#7b8a96"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#7b8a96"/></svg></div><div><small>Candidate Name</small><br><b>Aspirant</b></div>')+(n===1?'<div class="tc-in"><p class="tc-note">This is a practice exam in the style of the AP DSC computer-based test. It is not conducted by the Government.</p><h2>General Instructions</h2>'+insHtml()+'<div class="tc-bot2"><button class="tb2" data-a="exit">Back to tests</button><button class="tb2 pri" data-a="i2">Next &gt;</button></div></div>':'<div class="tc-in"><h2>Declaration</h2><p>Default language: <b>English</b> (the question images show English and Telugu together).</p><p><label><input type="checkbox" id="agree"> I have read and understood the instructions. I will take this practice test honestly and without using any other help.</label></p><div class="tc-bot2"><button class="tb2" data-a="i1">&lt; Previous</button><button class="tb2 pri" data-a="begin" disabled>I am ready to begin</button></div></div>')}
-function intro(p){build(p);left=p.min*60;done=false;showIns=false;document.body.style.overflow='hidden';cb.hidden=false;cb.scrollTop=0;iv(1)}
+function intro(p){fsByExam=!isFs();if(fsByExam)enterFs();build(p);left=p.min*60;done=false;showIns=false;document.body.style.overflow='hidden';cb.hidden=false;cb.scrollTop=0;iv(1)}
 function start(){done=false;cur=0;left=P.min*60;q0=Date.now();clearInterval(ct);ct=setInterval(function(){left--;showT();if(left<=0){lap();finish()}},1000);render()}
 function fitImg(){var im=cb.querySelector('.qimg.fit'),qb=cb.querySelector('.tc-qb');if(!im||!qb||!im.naturalWidth)return;var o=cb.querySelector('.tc-opts'),aw=qb.clientWidth-34,ah=qb.clientHeight-34-(o?o.offsetHeight:0)-12,s=Math.min(aw/im.naturalWidth,ah/im.naturalHeight);s=Math.max(.75,Math.min(1.5,s));im.style.width=Math.round(im.naturalWidth*s)+'px'}
 window.addEventListener('resize',function(){if(!cb.hidden)fitImg()});
@@ -163,7 +173,7 @@ var tx=teOf(y.q);h+='<p class="exp"><b>Explanation:</b> '+esc(y.q[3]||'No explan
 cb.innerHTML=h+'<div class="tc-act">'+(c.bad+c.skip?'<button class="btn" data-a="re">Reattempt wrong and skipped</button>':'')+'<button class="btn ghost" data-a="exit">Close</button></div></div>'}
 function reat(){var secs=[];AT.secs.forEach(function(n,k){var q=AT.items.filter(function(y){return y.s===k&&y.a!==y.q[2]}).map(function(y){return y.q});if(q.length)secs.push({n:n,q:q})});
 var n=secs.reduce(function(a,s){return a+s.q.length},0);intro({title:'Reattempt: '+AT.title.replace(/^Reattempt: /,''),min:Math.max(5,Math.ceil(AT.min*n/AT.items.length)),mpq:AT.mpq,secs:secs})}
-function closeCbt(){cb.classList.remove('exam');clearInterval(ct);cb.hidden=true;cb.innerHTML='';document.body.style.overflow='';dash();lib()}
+function closeCbt(){cb.classList.remove('exam');if(fsByExam)exitFs();fsByExam=false;clearInterval(ct);cb.hidden=true;cb.innerHTML='';document.body.style.overflow='';dash();lib()}
 function dash(){var H=ld('apt-att'),el=document.getElementById('dashBody');clr=false;
 if(!H.length){el.innerHTML='<div class="card"><p>No attempts yet. Take a mock test and your analysis will appear here.</p></div>';return}
 var S=function(y){return y.a===null?'skip':y.a===y.q[2]?'ok':'bad'},agg={},tp=0,to=0,tw=0,best=0,rows='';
@@ -179,6 +189,7 @@ cb.onchange=function(e){if(e.target.id==='agree')cb.querySelector('[data-a=begin
 cb.onclick=function(e){var t=e.target.closest('[data-a],[data-o],[data-g],[data-s],[data-f]');if(!t)return;var d=t.dataset,L=I?I.length-1:0,x=I&&I[cur];
 if(d.f!==undefined)return result(AT,d.f);
 if(d.a==='re')return reat();
+if(d.a==='fs')return toggleFs();
 if(d.a==='exit')return closeCbt();
 if(d.a==='i2')return iv(2);
 if(d.a==='i1')return iv(1);
@@ -199,7 +210,7 @@ render()};
 document.getElementById('dashBody').onclick=function(e){var t=e.target.closest('button');if(!t)return;
 if(t.dataset.v!==undefined){cb.hidden=false;document.body.style.overflow='hidden';result(ld('apt-att')[+t.dataset.v]);cb.scrollTop=0}
 else if(t.id==='clr'){if(!clr){clr=true;t.textContent='Click again to clear all history'}else{sv('apt-att',[]);dash()}}};
-document.getElementById('modeChips').onclick=function(e){var b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;sr=null;flt='All';lib()};
+document.getElementById('modeChips').onclick=function(e){if(e.target.closest('[data-fsp]'))return toggleFs();var b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;sr=null;flt='All';lib()};
 document.getElementById('fltChips').onclick=function(e){var b=e.target.closest('[data-f]');if(!b)return;flt=b.dataset.f;lib()};
 document.getElementById('tabs').onclick=function(e){var b=e.target.closest('[data-t]');if(!b)return;sr=b.textContent.replace(/ \(\d+\)$/,'');lib()};
 document.getElementById('tabL').onclick=function(){document.getElementById('tabs').scrollBy({left:-240,behavior:'smooth'})};
